@@ -1,0 +1,4 @@
+docker build -t hello-frontend:v1 -f Dockerfile.frontend ..
+docker build -t hello-backend:v1 -f Dockerfile.backend ..
+docker run -d --name hello-frontend --rm -p 127.0.0.1:5001:5001 hello-frontend:v1
+docker run -d --name hello-backend --rm -p 127.0.0.1:8080:8080 hello-backend:v1

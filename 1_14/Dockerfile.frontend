@@ -1,1 +1,29 @@
 # use here COPY 1_12 .
+FROM ubuntu:24.04
+
+# Install pre-requisites
+RUN apt-get update -y && \
+    apt-get install -y curl
+
+# Install NodeJS
+RUN curl -sL https://deb.nodesource.com/setup_16.x | bash && \
+    apt-get install -y nodejs
+
+# Create app dir
+WORKDIR /app
+
+# Copy npm packages and install
+COPY 1_12/. /app
+RUN npm install
+
+# Set default backend URL
+ENV REACT_APP_BACKEND_URL=http://127.0.0.1:8080
+
+# Install npm packages, build
+RUN npm run build
+RUN npm install -g serve
+
+# Serve
+EXPOSE 5001
+ENTRYPOINT ["serve"]
+CMD ["-s", "-l", "5001", "build"]

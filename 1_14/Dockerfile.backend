@@ -1,1 +1,16 @@
 # use here COPY 1_13 .
+FROM golang:1.16
+
+# Get project source code
+WORKDIR /app
+COPY 1_13 .
+
+# Set environment variables
+ENV PORT=8080
+ENV REQUEST_ORIGIN=http://127.0.0.1:5001
+
+# Build project
+RUN go build
+
+EXPOSE 8080
+CMD ["/app/server"]
